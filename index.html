@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Día de la Seguridad Informática — Matrix Edition</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Canvas para efecto matrix -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="container">
+    <header class="neo-header">
+      <div class="logo">
+        <span class="neon">SECURITY</span><span class="dim">· MATRIX</span>
+      </div>
+      <nav class="topnav">
+        Día Internacional de la Seguridad Informática — Contraseñas Seguras
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- PANEL PRINCIPAL -->
+      <section class="panel left">
+        <div class="card glass card-hero">
+          <h1>Protege tu identidad</h1>
+          <p class="lead">Contraseñas largas, únicas y multifactor — la base de toda defensa digital.</p>
+
+          <div class="controls">
+            <label class="lbl">
+              Ingresa contraseña
+              <input id="inputPw" type="password" placeholder="Escribe o genera una contraseña">
+            </label>
+
+            <div class="row">
+              <select id="pwLen" title="Longitud">
+                <option value="12">12</option>
+                <option value="16" selected>16</option>
+                <option value="20">20</option>
+                <option value="24">24</option>
+              </select>
+
+              <button id="btnGen" class="btn neon">Generar</button>
+              <button id="btnEval" class="btn">Evaluar</button>
+              <button id="btnCopy" class="btn alt">Copiar</button>
+            </div>
+
+            <div class="strength-wrap">
+              <div id="strength" class="strength">
+                <i></i>
+              </div>
+              <div id="strengthText" class="strength-text">Estado: —</div>
+            </div>
+
+            <div class="tips">
+              <h4>Consejo Matrix</h4>
+              <p>Convierte frases en contraseñas: <code>MiPerroCome3Veces!</code> → añade símbolos y mayúsculas. No las reutilices.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass resources">
+          <h3>Recursos</h3>
+          <ul>
+            <li>Gestores de contraseñas</li>
+            <li>Autenticación multifactor</li>
+            <li>Actualiza y verifica tus cuentas</li>
+          </ul>
+        </div>
+
+        <!-- ========================= -->
+        <!-- SECCIONES NUEVAS UNIDAS   -->
+        <!-- ========================= -->
+
+        <div class="card glass extra">
+          <h3>Errores comunes al crear contraseñas</h3>
+          <ul>
+            <li>Usar fechas de nacimiento o números evidentes.</li>
+            <li>Repetir la misma contraseña en varias cuentas.</li>
+            <li>Anotar contraseñas en papel o notas del celular.</li>
+            <li>No activar verificación en dos pasos (2FA).</li>
+            <li>Usar palabras del diccionario sin modificar.</li>
+          </ul>
+        </div>
+
+        <div class="card glass extra">
+          <h3>Tips avanzados de seguridad</h3>
+          <p>Mejora tu seguridad aplicando estos principios:</p>
+          <ul>
+            <li>Contraseñas de 16 caracteres o más.</li>
+            <li>Combina palabras inesperadas: <code>GatoNebulosa$Reloj42</code></li>
+            <li>Cambia tus claves cada 6 meses.</li>
+            <li>Activa alertas de inicio de sesión.</li>
+            <li>Evita redes WiFi públicas para cuentas importantes.</li>
+          </ul>
+        </div>
+
+        <div class="card glass extra">
+          <h3>Línea del tiempo</h3>
+          <p>Hitos importantes de la seguridad digital:</p>
+          <ul>
+            <li><strong>1988:</strong> Morris Worm — primer virus global.</li>
+            <li><strong>2004:</strong> Primer Día Internacional de la Seguridad Informática.</li>
+            <li><strong>2010:</strong> Auge del ransomware.</li>
+            <li><strong>2020:</strong> Expansión del doble factor de autenticación.</li>
+            <li><strong>2024:</strong> IA usada en detección de amenazas.</li>
+          </ul>
+        </div>
+
+        <div class="card glass extra">
+          <h3>Estadísticas de ciberseguridad</h3>
+          <ul>
+            <li>Contraseñas cortas pueden romperse en minutos.</li>
+            <li>Más de 300M intentos de phishing ocurren cada día.</li>
+            <li>El 60% de usuarios reutiliza contraseñas.</li>
+            <li>Contraseñas largas reducen ataques en un 90%.</li>
+          </ul>
+        </div>
+
+        <div class="card glass extra">
+          <h3>Autoevaluación rápida</h3>
+          <p>Evalúa tu propio nivel de seguridad:</p>
+          <ul>
+            <li>¿Mis contraseñas tienen más de 12 caracteres?</li>
+            <li>¿Uso un gestor de contraseñas?</li>
+            <li>¿Tengo activado 2FA?</li>
+            <li>¿Cambio mis claves cada cierto tiempo?</li>
+            <li>¿Evito compartir contraseñas por mensajes?</li>
+          </ul>
+        </div>
+
+        <div class="card glass extra">
+          <h3>Protege tus redes sociales</h3>
+          <ul>
+            <li>Configura privacidad en “solo amigos”.</li>
+            <li>No compartas ubicación en tiempo real.</li>
+            <li>Activa alertas de inicios sospechosos.</li>
+            <li>No abras enlaces dudosos.</li>
+            <li>No uses la misma clave para correo y redes.</li>
+          </ul>
+        </div>
+
+        <div class="card glass extra">
+          <h3>Herramientas recomendadas</h3>
+          <ul>
+            <li>1Password / Bitwarden — Gestores de contraseñas.</li>
+            <li>Authy / Google Authenticator — Códigos 2FA.</li>
+            <li>Malwarebytes — Protección contra malware.</li>
+            <li>HaveIBeenPwned — Verifica filtraciones.</li>
+            <li>ProtonMail — Correo seguro.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="panel right">
+        <div class="card glass side-card">
+          <h3>Maqueta / Inspiración</h3>
+          <img src="modelo.png" alt="maqueta" class="modelo">
+          <p class="small">Diseño inspirado en la maqueta original.</p>
+        </div>
+
+        <div class="card glass stats">
+          <h3>¿Sabías qué?</h3>
+          <ul>
+            <li>El 80% de brechas se originan por contraseñas débiles.</li>
+            <li>Usar un gestor reduce riesgo de reutilización.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="neo-footer">
+      <p>— Día Internacional de la Seguridad Informática • Mantén tus contraseñas bajo control —</p>
+    </footer>
+  </div>
+
+  <script src="java.js"></script>
+</body>
+</html>
